@@ -3,12 +3,14 @@ import { PlayIcon, ShelfIcon, SoundOffIcon, SoundOnIcon, TrophyIcon } from './ic
 
 interface Props {
   save: SaveData;
+  canInstall: boolean;
   onPlay: () => void;
   onToggleSound: () => void;
   onOpenShelf: () => void;
+  onInstall: () => void;
 }
 
-export function StartScreen({ save, onPlay, onToggleSound, onOpenShelf }: Props) {
+export function StartScreen({ save, canInstall, onPlay, onToggleSound, onOpenShelf, onInstall }: Props) {
   const owned = Object.values(save.products).filter((n) => n > 0).length;
   return (
     <div className="pointer-events-none absolute inset-0 z-20 flex flex-col anim-fade">
@@ -27,6 +29,15 @@ export function StartScreen({ save, onPlay, onToggleSound, onOpenShelf }: Props)
           </div>
         </div>
         <div className="pointer-events-auto flex gap-2">
+          {canInstall && (
+            <button
+              onClick={onInstall}
+              className="glass flex h-11 items-center gap-1.5 rounded-full px-3.5 text-xs font-extrabold uppercase tracking-wider text-luker-volt transition active:scale-95"
+              aria-label="Install app"
+            >
+              Install
+            </button>
+          )}
           <button
             onClick={onToggleSound}
             className="glass grid h-11 w-11 place-items-center rounded-full text-white transition active:scale-90"
@@ -47,18 +58,14 @@ export function StartScreen({ save, onPlay, onToggleSound, onOpenShelf }: Props)
         </div>
       </div>
 
-      {/* title */}
-      <div className="relative mt-[7vh] flex flex-col items-center px-6 text-center">
-        <span className="glass mb-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.35em] text-luker-volt">
-          ⚡ Luker Arcade
-        </span>
-        <h1 className="text-stroke text-[clamp(3.6rem,17vw,7.5rem)] font-black leading-[0.85] tracking-tight text-white">
-          LUKER<span className="text-luker-volt">:</span>
-        </h1>
-        <h2 className="text-stroke mt-1 text-[clamp(2rem,10vw,4.2rem)] font-black italic leading-none tracking-tight text-luker-led">
-          POWER RUN
-        </h2>
-        <p className="glass mt-4 max-w-xs rounded-2xl px-4 py-2 text-sm font-medium text-white/90">
+      {/* title / logo */}
+      <div className="relative mt-[2vh] flex flex-col items-center px-5 text-center sm:mt-[5vh]">
+        <img
+          src="/luker-logo.png"
+          alt="Luker: Power Run"
+          className="h-auto w-[min(62vw,240px)] drop-shadow-[0_10px_28px_rgba(0,0,0,0.55)] sm:w-[min(45vw,280px)]"
+        />
+        <p className="glass mt-2 max-w-xs rounded-2xl px-4 py-2 text-xs font-medium text-white/90 sm:text-sm">
           Dash the rooftops, grab glowing LEDs and power through the Dark Tunnel.
         </p>
       </div>
@@ -66,12 +73,12 @@ export function StartScreen({ save, onPlay, onToggleSound, onOpenShelf }: Props)
       <div className="flex-1" />
 
       {/* play */}
-      <div className="safe-bottom safe-x relative flex flex-col items-center gap-4 pb-4">
+      <div className="safe-bottom safe-x relative flex flex-col items-center gap-3 pb-3 sm:gap-4 sm:pb-4">
         <button
           onClick={onPlay}
-          className="pointer-events-auto shine anim-pulse-ring group flex items-center gap-3 rounded-full bg-luker-volt px-12 py-4 text-2xl font-black uppercase tracking-wider text-luker-ink shadow-[0_10px_40px_rgba(57,255,136,0.45)] transition active:scale-95"
+          className="pointer-events-auto shine anim-pulse-ring group flex w-full max-w-[260px] items-center justify-center gap-3 rounded-full bg-luker-volt py-3.5 text-xl font-black uppercase tracking-wider text-luker-ink shadow-[0_10px_40px_rgba(57,255,136,0.45)] transition active:scale-95 sm:w-auto sm:px-12 sm:py-4 sm:text-2xl"
         >
-          <PlayIcon size={26} />
+          <PlayIcon size={24} />
           Play
         </button>
         <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] font-semibold uppercase tracking-wider text-white/70">

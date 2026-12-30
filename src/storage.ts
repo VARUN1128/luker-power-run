@@ -31,9 +31,9 @@ export const MILESTONES: Milestone[] = [
 ];
 
 export const PRODUCTS: ProductInfo[] = [
-  { id: 'designerFan', name: 'Designer Fan', tagline: 'BLDC ceiling fan', rarity: 'Rare', color: '#22c55e', weight: 0.45 },
-  { id: 'chandelier', name: 'Chandelier', tagline: 'Crystal LED chandelier', rarity: 'Epic', color: '#ffd166', weight: 0.33 },
-  { id: 'waterHeater', name: 'Water Heater', tagline: 'Smart instant geyser', rarity: 'Legendary', color: '#38bdf8', weight: 0.22 },
+  { id: 'designerFan', name: 'Luker Designer Fan', tagline: 'BLDC ceiling fan', rarity: 'Rare', color: '#22c55e', weight: 0.45 },
+  { id: 'chandelier', name: 'Luker Chandelier', tagline: 'Crystal LED chandelier', rarity: 'Epic', color: '#ffd166', weight: 0.33 },
+  { id: 'waterHeater', name: 'Luker Water Heater', tagline: 'Smart instant geyser', rarity: 'Legendary', color: '#38bdf8', weight: 0.22 },
 ];
 
 const KEY = 'luker-power-run:v1';

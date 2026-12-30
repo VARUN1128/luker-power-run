@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { GameEngine, type HudState, type PowerupEvent, type RunResult } from './game/Engine';
 import { audio } from './game/audio';
+import { shareScoreCard } from './game/shareCard';
 import { loadSave, MILESTONES, PRODUCTS, writeSave, type ProductId, type SaveData } from './storage';
 import { StartScreen } from './components/StartScreen';
 import { HUD } from './components/HUD';
@@ -52,6 +53,7 @@ export default function App() {
   const [shelfOpen, setShelfOpen] = useState(false);
   const [toasts, setToasts] = useState<Toast[]>([]);
   const [tunnelBanner, setTunnelBanner] = useState(0);
+  const [installPrompt, setInstallPrompt] = useState<(Event & { prompt: () => Promise<void> }) | null>(null);
   const toastId = useRef(0);
 
   const go = useCallback((s: Screen) => {
@@ -177,13 +179,35 @@ export default function App() {
     window.setTimeout(() => audio.click(), 30);
   }, [updateSave]);
 
-  const share = useCallback(() => {
+  const share = useCallback(async () => {
     if (!result) return;
-    const text = `I ran ${result.distance}m and collected ${result.leds} LEDs on Luker: Power Run! Can you beat my score?`;
-    navigator.clipboard?.writeText(text).catch(() => undefined);
-    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
-    pushToast({ title: 'Score copied!', subtitle: 'Opening WhatsApp…', tone: 'green' });
+    const mode = await shareScoreCard({
+      distance: result.distance,
+      leds: result.leds,
+      best: result.best,
+      products: result.products,
+    });
+    pushToast({
+      title: mode === 'native' ? 'Score Card shared!' : 'Score Card downloaded!',
+      subtitle: mode === 'native' ? 'Sent with Luker Score Card' : 'Attach image in WhatsApp',
+      tone: 'green',
+    });
   }, [result, pushToast]);
+
+  useEffect(() => {
+    const onBeforeInstall = (e: Event) => {
+      e.preventDefault();
+      setInstallPrompt(e as Event & { prompt: () => Promise<void> });
+    };
+    window.addEventListener('beforeinstallprompt', onBeforeInstall);
+    return () => window.removeEventListener('beforeinstallprompt', onBeforeInstall);
+  }, []);
+
+  const installApp = useCallback(async () => {
+    if (!installPrompt) return;
+    await installPrompt.prompt();
+    setInstallPrompt(null);
+  }, [installPrompt]);
 
   // keyboard shortcuts + auto-pause when tab hidden
   useEffect(() => {
@@ -214,7 +238,14 @@ export default function App() {
       <div ref={mountRef} className="absolute inset-0 h-screen w-screen" style={{ touchAction: 'none', width: '100vw', height: '100vh' }} />
 
       {screen === 'start' && (
-        <StartScreen save={save} onPlay={play} onToggleSound={toggleSound} onOpenShelf={() => (audio.unlock(), audio.click(), setShelfOpen(true))} />
+        <StartScreen
+          save={save}
+          canInstall={!!installPrompt}
+          onPlay={play}
+          onToggleSound={toggleSound}
+          onOpenShelf={() => (audio.unlock(), audio.click(), setShelfOpen(true))}
+          onInstall={installApp}
+        />
       )}
 
       {screen === 'playing' && <HUD hud={hud} onPause={pause} />}
