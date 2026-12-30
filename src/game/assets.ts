@@ -728,14 +728,11 @@ export class Assets {
     scarf.position.y = 1.44;
     body.add(scarf);
     body.add(this.mesh(g.capsuleArm, m.jacketTrim, 0.95, 0.45, 0.75, 0.08, 1.32, 0.2));
-    // Brown utility belt with rounded pouches
+    // Brown utility belt (clean, no awkward hip boxes)
     const belt = new THREE.Mesh(new THREE.TorusGeometry(0.235, 0.038, 10, 24), m.hoodieInner);
     belt.rotation.x = PI / 2;
     belt.position.y = 0.86;
     body.add(belt);
-    for (const sx of [-0.21, 0.21]) {
-      body.add(this.mesh(g.sphere, m.pack, 0.12, 0.14, 0.1, sx, 0.86, 0.04));
-    }
 
     // Oversized expressive human cartoon head
     const head = new THREE.Group();
@@ -744,7 +741,7 @@ export class Assets {
     head.add(this.mesh(g.cyl, m.skin, 0.14, 0.18, 0.14, 0, -0.22, 0));
     head.add(this.mesh(g.sphere, m.skin, 0.56, 0.54, 0.52));
     head.add(this.mesh(g.sphere, m.skin, 0.36, 0.26, 0.34, 0, -0.12, -0.06));
-    head.add(this.mesh(g.sphere, m.hair, 0.55, 0.38, 0.48, 0, 0.08, 0.05));
+    head.add(this.mesh(g.sphere, m.hair, 0.53, 0.32, 0.46, 0, 0.02, 0.04));
     for (const [x, y, rz] of [[-0.08, 0.14, 0.35], [0.06, 0.15, -0.25], [0.0, 0.16, 0.05]]) {
       const tuft = this.mesh(g.sphere, m.hair, 0.16, 0.1, 0.1, x, y, -0.22);
       tuft.rotation.z = rz;
@@ -756,13 +753,13 @@ export class Assets {
       head.add(this.mesh(g.capsuleArm, m.hair, 0.25, 0.18, 0.25, sx, 0.08, -0.245)).rotation.z = PI / 2;
     }
     head.add(this.mesh(g.sphere, m.skin, 0.075, 0.06, 0.075, 0, -0.06, -0.265));
-    // Full red-and-white trucker/baseball cap (white front panel, red back/brim/button)
-    head.add(this.mesh(g.helmet, m.red, 1.24, 1.15, 1.24, 0, 0.05, 0.01)); // red back/sides
-    head.add(this.mesh(g.sphere, m.white, 0.56, 0.44, 0.34, 0, 0.14, -0.14)); // white front panel
-    const brim = this.mesh(g.cyl, m.red, 0.58, 0.04, 0.52, 0, 0.08, -0.27);
-    brim.rotation.x = 0.18;
+    // Clean symmetrical red-and-white cap sitting evenly on top of the head
+    head.add(this.mesh(g.helmet, m.red, 1.16, 1.05, 1.16, 0, 0.08, 0));
+    head.add(this.mesh(g.sphere, m.white, 0.46, 0.34, 0.26, 0, 0.14, -0.14));
+    const brim = this.mesh(g.cyl, m.red, 0.52, 0.035, 0.46, 0, 0.07, -0.25);
+    brim.rotation.x = 0.16;
     head.add(brim);
-    head.add(this.mesh(g.sphere, m.red, 0.06, 0.04, 0.06, 0, 0.35, 0.01)); // red top button
+    head.add(this.mesh(g.sphere, m.red, 0.06, 0.04, 0.06, 0, 0.35, 0));
     for (const sx of [-0.29, 0.29]) {
       head.add(this.mesh(g.sphere, m.pack, 0.14, 0.22, 0.22, sx, -0.02, 0.02));
       head.add(this.mesh(g.sphere, m.white, 0.08, 0.14, 0.14, sx * 1.08, -0.02, 0.02));
