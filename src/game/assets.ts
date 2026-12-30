@@ -306,19 +306,20 @@ function makeMaterials(t: ReturnType<typeof makeTextures>) {
     flame: basic('#ff7a1a'),
     magnetRed: lam('#ef4444', { emissive: '#ef4444', emissiveIntensity: 0.3 }),
     magnetTip: lam('#e5e7eb', { emissive: '#ffffff', emissiveIntensity: 0.2 }),
-    // player
-    jacket: lam('#16a34a'),
-    jacketTrim: lam('#ef4444'),
-    hoodieInner: lam('#0f172a'),
-    pants: lam('#1e293b'),
-    skin: lam('#f1c27d'),
-    hair: lam('#1e1b18'),
+    // player (stylized aviator runner)
+    jacket: lam('#556b5d'),
+    jacketTrim: lam('#f97316'),
+    hoodieInner: lam('#7c5840'),
+    pants: lam('#495e52'),
+    skin: lam('#f3c49b'),
+    hair: lam('#2b211b'),
     eyeWhite: basic('#ffffff'),
-    eyeIris: basic('#1e293b'),
-    helmet: lam('#facc15'),
-    shoe: lam('#f8fafc'),
-    shoeSole: lam('#334155'),
-    pack: lam('#f1f5f9'),
+    eyeIris: basic('#3b2314'),
+    goggleLens: basic('#67e8f9'),
+    helmet: lam('#f97316'),
+    shoe: lam('#7c4324'),
+    shoeSole: lam('#94a3b8'),
+    pack: lam('#8c6b53'),
     // fx
     bubble: glow('#4dffa0', 0.16),
     bubbleWire: glow('#9affc8', 0.5, { wireframe: true }),
@@ -714,67 +715,85 @@ export class Assets {
     const body = new THREE.Group();
     root.add(body);
 
-    // Athletic torso with collar, chest stripe & Luker badge
-    body.add(this.mesh(g.capsuleTorso, m.jacket, 1.02, 1.02, 0.92, 0, 1.12, 0));
-    body.add(this.mesh(g.cyl, m.hoodieInner, 0.34, 0.14, 0.34, 0, 1.44, 0));
-    body.add(this.mesh(g.box, m.jacketTrim, 0.08, 0.54, 0.04, 0, 1.14, -0.27));
-    body.add(this.mesh(g.box, m.white, 0.18, 0.09, 0.03, 0.14, 1.24, -0.26));
-    const belt = new THREE.Mesh(new THREE.TorusGeometry(0.295, 0.035, 6, 20), m.hoodieInner);
+    // Sage-green jacket with orange inner vest & zipper
+    body.add(this.mesh(g.capsuleTorso, m.jacket, 0.96, 0.96, 0.88, 0, 1.08, 0));
+    body.add(this.mesh(g.box, m.jacketTrim, 0.24, 0.5, 0.06, 0, 1.1, -0.25));
+    body.add(this.mesh(g.box, m.white, 0.05, 0.48, 0.02, 0, 1.1, -0.285));
+    // Chunky orange neck scarf
+    const scarf = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.095, 10, 22), m.jacketTrim);
+    scarf.rotation.x = PI / 2;
+    scarf.position.y = 1.44;
+    body.add(scarf);
+    body.add(this.mesh(g.box, m.jacketTrim, 0.16, 0.18, 0.1, 0.1, 1.38, 0.22)); // scarf tail
+    // Brown utility belt with pouches
+    const belt = new THREE.Mesh(new THREE.TorusGeometry(0.285, 0.045, 6, 20), m.hoodieInner);
     belt.rotation.x = PI / 2;
-    belt.position.y = 0.88;
+    belt.position.y = 0.86;
     body.add(belt);
-    body.add(this.mesh(g.box, m.neonGreen, 0.12, 0.07, 0.04, 0, 0.88, -0.3));
+    body.add(this.mesh(g.box, m.pack, 0.14, 0.12, 0.1, -0.22, 0.86, -0.18));
+    body.add(this.mesh(g.box, m.pack, 0.14, 0.12, 0.1, 0.22, 0.86, -0.18));
 
-    // Luker Smart Battery Backpack (visible to the chase camera)
-    body.add(this.mesh(g.box, m.pack, 0.44, 0.52, 0.22, 0, 1.18, 0.29));
-    body.add(this.mesh(g.box, m.jacketTrim, 0.46, 0.07, 0.24, 0, 1.42, 0.29));
-    body.add(this.mesh(g.box, m.neonGreen, 0.3, 0.055, 0.02, 0, 1.3, 0.41));
-    body.add(this.mesh(g.box, m.neonWarm, 0.3, 0.055, 0.02, 0, 1.18, 0.41));
-    body.add(this.mesh(g.box, m.neonGreen, 0.3, 0.055, 0.02, 0, 1.06, 0.41));
+    // Compact utility backpack (visible to the chase camera)
+    body.add(this.mesh(g.box, m.pack, 0.38, 0.44, 0.2, 0, 1.14, 0.27));
+    body.add(this.mesh(g.box, m.jacketTrim, 0.4, 0.07, 0.22, 0, 1.34, 0.27));
+    body.add(this.mesh(g.box, m.neonGreen, 0.24, 0.05, 0.02, 0, 1.16, 0.38));
 
-    // Sculpted cartoon head with expressive face, hair, ears & Luker helmet
+    // Oversized expressive cartoon head with aviator cap, goggles & ear-cups
     const head = new THREE.Group();
-    head.position.y = 1.69;
+    head.position.y = 1.72;
     body.add(head);
-    head.add(this.mesh(g.cyl, m.skin, 0.16, 0.18, 0.16, 0, -0.2, 0)); // neck
-    head.add(this.mesh(g.sphere, m.skin, 0.46, 0.48, 0.45)); // cranium
-    head.add(this.mesh(g.sphere, m.skin, 0.11, 0.13, 0.08, -0.23, -0.01, 0.02)); // left ear
-    head.add(this.mesh(g.sphere, m.skin, 0.11, 0.13, 0.08, 0.23, -0.01, 0.02)); // right ear
-    // Hairline & back hair
-    head.add(this.mesh(g.sphere, m.hair, 0.45, 0.32, 0.38, 0, 0.06, 0.06));
-    // Eyes, pupils, eyebrows & nose
-    for (const sx of [-0.09, 0.09]) {
-      head.add(this.mesh(g.sphere, m.eyeWhite, 0.085, 0.1, 0.05, sx, 0.01, -0.2));
-      head.add(this.mesh(g.sphere, m.eyeIris, 0.048, 0.058, 0.03, sx, 0.01, -0.225));
-      head.add(this.mesh(g.box, m.hair, 0.09, 0.022, 0.025, sx, 0.08, -0.21));
+    head.add(this.mesh(g.sphere, m.skin, 0.56, 0.54, 0.54)); // stylized big head
+    // Messy dark hair bangs
+    head.add(this.mesh(g.sphere, m.hair, 0.55, 0.36, 0.44, 0, 0.09, 0.04));
+    head.add(this.mesh(g.box, m.hair, 0.14, 0.1, 0.06, -0.06, 0.15, -0.24));
+    head.add(this.mesh(g.box, m.hair, 0.12, 0.09, 0.06, 0.08, 0.14, -0.24));
+    // Big expressive eyes, brows & cute nose
+    for (const sx of [-0.11, 0.11]) {
+      head.add(this.mesh(g.sphere, m.eyeWhite, 0.11, 0.125, 0.05, sx, -0.01, -0.24));
+      head.add(this.mesh(g.sphere, m.eyeIris, 0.065, 0.075, 0.03, sx, -0.01, -0.265));
+      head.add(this.mesh(g.box, m.hair, 0.11, 0.024, 0.025, sx, 0.08, -0.25));
     }
-    head.add(this.mesh(g.sphere, m.skin, 0.065, 0.055, 0.065, 0, -0.04, -0.23));
-    // Safety helmet + visor + glowing headlamp
-    head.add(this.mesh(g.helmet, m.helmet, 1.04, 1.0, 1.04, 0, 0.05, 0));
-    head.add(this.mesh(g.cyl, m.helmet, 0.56, 0.035, 0.62, 0, 0.05, -0.06));
-    head.add(this.mesh(g.box, m.jacketTrim, 0.12, 0.08, 0.04, 0, 0.22, -0.22));
-    const lamp = this.mesh(g.cyl, m.neonWarm, 0.13, 0.07, 0.13, 0, 0.14, -0.26);
-    lamp.rotation.x = PI / 2;
-    head.add(lamp);
+    head.add(this.mesh(g.sphere, m.skin, 0.075, 0.06, 0.075, 0, -0.06, -0.27));
+    // Orange aviator cap/hood
+    head.add(this.mesh(g.helmet, m.helmet, 1.24, 1.15, 1.24, 0, 0.05, 0.02));
+    // Tan/brown side ear-cups (headphones)
+    for (const sx of [-0.3, 0.3]) {
+      const cup = this.mesh(g.cyl, m.pack, 0.22, 0.1, 0.22, sx, -0.02, 0.02);
+      cup.rotation.z = PI / 2;
+      head.add(cup);
+      const rim = this.mesh(g.cyl, m.white, 0.14, 0.11, 0.14, sx, -0.02, 0.02);
+      rim.rotation.z = PI / 2;
+      head.add(rim);
+    }
+    // Two big round aviator goggles on forehead with glowing cyan lenses
+    for (const sx of [-0.13, 0.13]) {
+      const frame = this.mesh(g.cyl, m.pack, 0.22, 0.08, 0.22, sx, 0.22, -0.23);
+      frame.rotation.x = PI / 2 - 0.25;
+      head.add(frame);
+      const lens = this.mesh(g.cyl, m.goggleLens, 0.16, 0.09, 0.16, sx, 0.22, -0.24);
+      lens.rotation.x = PI / 2 - 0.25;
+      head.add(lens);
+    }
 
     const mkArm = (side: number) => {
       const a = new THREE.Group();
-      a.position.set(side * 0.37, 1.42, 0);
-      a.add(this.mesh(g.capsuleArm, m.jacket, 1.05, 0.95, 1.05, 0, -0.22, 0));
-      a.add(this.mesh(g.cyl, m.hoodieInner, 0.14, 0.08, 0.14, 0, -0.42, 0)); // glove cuff
-      a.add(this.mesh(g.sphere, m.skin, 0.16, 0.16, 0.16, 0, -0.5, 0));
+      a.position.set(side * 0.36, 1.38, 0);
+      a.add(this.mesh(g.capsuleArm, m.jacket, 1.05, 0.9, 1.05, 0, -0.2, 0));
+      a.add(this.mesh(g.cyl, m.jacketTrim, 0.16, 0.1, 0.16, 0, -0.36, 0)); // orange cuff
+      a.add(this.mesh(g.sphere, m.hoodieInner, 0.15, 0.13, 0.15, 0, -0.45, 0)); // fingerless glove
+      a.add(this.mesh(g.sphere, m.skin, 0.12, 0.12, 0.12, 0, -0.5, 0));
       body.add(a);
       return a;
     };
     const mkLeg = (side: number) => {
       const l = new THREE.Group();
-      l.position.set(side * 0.14, 0.8, 0);
-      l.add(this.mesh(g.capsuleLeg, m.pants, 1.08, 1, 1.08, 0, -0.32, 0));
-      l.add(this.mesh(g.box, m.jacketTrim, 0.15, 0.12, 0.06, 0, -0.36, -0.1)); // knee accent
-      // Detailed sneaker
-      l.add(this.mesh(g.box, m.shoe, 0.22, 0.13, 0.36, 0, -0.71, -0.05));
-      l.add(this.mesh(g.box, m.shoeSole, 0.23, 0.04, 0.37, 0, -0.77, -0.05));
-      l.add(this.mesh(g.box, m.neonGreen, 0.235, 0.025, 0.375, 0, -0.79, -0.05));
+      l.position.set(side * 0.14, 0.78, 0);
+      l.add(this.mesh(g.capsuleLeg, m.pants, 1.08, 0.95, 1.08, 0, -0.28, 0));
+      l.add(this.mesh(g.cyl, m.jacketTrim, 0.2, 0.06, 0.2, 0, -0.22, 0)); // orange thigh strap
+      // Chunky brown & orange lace-up boots
+      l.add(this.mesh(g.box, m.shoe, 0.24, 0.24, 0.26, 0, -0.56, 0));
+      l.add(this.mesh(g.box, m.jacketTrim, 0.25, 0.12, 0.38, 0, -0.68, -0.05));
+      l.add(this.mesh(g.box, m.shoeSole, 0.26, 0.06, 0.4, 0, -0.76, -0.05));
       body.add(l);
       return l;
     };
