@@ -757,6 +757,11 @@ export class Assets {
     }
     head.add(this.mesh(g.sphere, m.skin, 0.075, 0.06, 0.075, 0, -0.06, -0.265));
     head.add(this.mesh(g.helmet, m.helmet, 1.22, 1.12, 1.2, 0, 0.06, 0.02));
+    // Cap visor/brim + top button
+    const brim = this.mesh(g.cyl, m.helmet, 0.52, 0.035, 0.44, 0, 0.1, -0.24);
+    brim.rotation.x = 0.15;
+    head.add(brim);
+    head.add(this.mesh(g.sphere, m.jacketTrim, 0.06, 0.04, 0.06, 0, 0.35, 0.02));
     for (const sx of [-0.29, 0.29]) {
       head.add(this.mesh(g.sphere, m.pack, 0.14, 0.22, 0.22, sx, -0.02, 0.02));
       head.add(this.mesh(g.sphere, m.white, 0.08, 0.14, 0.14, sx * 1.08, -0.02, 0.02));
