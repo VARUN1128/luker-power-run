@@ -763,13 +763,15 @@ export class GameEngine {
         r.armL.rotation.z = lerp(r.armL.rotation.z, -0.2, k);
         r.armR.rotation.z = lerp(r.armR.rotation.z, 0.2, k);
       } else {
-        r.legL.rotation.x = s * 0.95;
-        r.legR.rotation.x = -s * 0.95;
-        r.armL.rotation.x = -s * 0.85;
-        r.armR.rotation.x = s * 0.85;
-        r.armL.rotation.z = lerp(r.armL.rotation.z, 0, k);
-        r.armR.rotation.z = lerp(r.armR.rotation.z, 0, k);
-        bob = Math.abs(Math.cos(this.runPhase)) * 0.08;
+        r.legL.rotation.x = s * 1.05;
+        r.legR.rotation.x = -s * 1.05;
+        r.armL.rotation.x = -s * 0.95;
+        r.armR.rotation.x = s * 0.95;
+        r.armL.rotation.z = lerp(r.armL.rotation.z, -0.12, k);
+        r.armR.rotation.z = lerp(r.armR.rotation.z, 0.12, k);
+        r.body.rotation.y = s * 0.12;
+        r.head.rotation.y = -s * 0.08;
+        bob = Math.abs(Math.cos(this.runPhase)) * 0.09;
       }
       r.body.rotation.x = lerp(r.body.rotation.x, sliding ? lean : -lean * 0.5, Math.min(1, dt * 16));
       r.body.rotation.z = lerp(r.body.rotation.z, (this.px - tx) * 0.22, k);
