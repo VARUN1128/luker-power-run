@@ -741,7 +741,7 @@ export class Assets {
     head.add(this.mesh(g.cyl, m.skin, 0.14, 0.18, 0.14, 0, -0.22, 0));
     head.add(this.mesh(g.sphere, m.skin, 0.56, 0.54, 0.52));
     head.add(this.mesh(g.sphere, m.skin, 0.36, 0.26, 0.34, 0, -0.12, -0.06));
-    head.add(this.mesh(g.sphere, m.hair, 0.53, 0.32, 0.46, 0, 0.02, 0.04));
+    head.add(this.mesh(g.sphere, m.hair, 0.55, 0.46, 0.48, 0, -0.02, 0.05));
     for (const [x, y, rz] of [[-0.08, 0.14, 0.35], [0.06, 0.15, -0.25], [0.0, 0.16, 0.05]]) {
       const tuft = this.mesh(g.sphere, m.hair, 0.16, 0.1, 0.1, x, y, -0.22);
       tuft.rotation.z = rz;
@@ -754,9 +754,9 @@ export class Assets {
     }
     head.add(this.mesh(g.sphere, m.skin, 0.075, 0.06, 0.075, 0, -0.06, -0.265));
     // Clean symmetrical red-and-white cap sitting evenly on top of the head
-    head.add(this.mesh(g.helmet, m.red, 1.16, 1.05, 1.16, 0, 0.08, 0));
-    head.add(this.mesh(g.sphere, m.white, 0.46, 0.34, 0.26, 0, 0.14, -0.14));
-    const brim = this.mesh(g.cyl, m.red, 0.52, 0.035, 0.46, 0, 0.07, -0.25);
+    head.add(this.mesh(g.helmet, m.red, 1.18, 1.08, 1.18, 0, 0.04, 0));
+    head.add(this.mesh(g.sphere, m.white, 0.46, 0.34, 0.26, 0, 0.12, -0.14));
+    const brim = this.mesh(g.cyl, m.red, 0.52, 0.035, 0.46, 0, 0.05, -0.25);
     brim.rotation.x = 0.16;
     head.add(brim);
     head.add(this.mesh(g.sphere, m.red, 0.06, 0.04, 0.06, 0, 0.35, 0));
