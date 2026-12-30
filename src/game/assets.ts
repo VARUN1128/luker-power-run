@@ -756,13 +756,13 @@ export class Assets {
       head.add(this.mesh(g.capsuleArm, m.hair, 0.25, 0.18, 0.25, sx, 0.08, -0.245)).rotation.z = PI / 2;
     }
     head.add(this.mesh(g.sphere, m.skin, 0.075, 0.06, 0.075, 0, -0.06, -0.265));
-    // Full baseball/runner cap (crown + full curved front bill + back strap)
-    head.add(this.mesh(g.helmet, m.helmet, 1.24, 1.15, 1.24, 0, 0.05, 0.01));
-    const brim = this.mesh(g.cyl, m.helmet, 0.58, 0.04, 0.52, 0, 0.08, -0.26);
+    // Full red-and-white trucker/baseball cap (white front panel, red back/brim/button)
+    head.add(this.mesh(g.helmet, m.red, 1.24, 1.15, 1.24, 0, 0.05, 0.01)); // red back/sides
+    head.add(this.mesh(g.sphere, m.white, 0.56, 0.44, 0.34, 0, 0.14, -0.14)); // white front panel
+    const brim = this.mesh(g.cyl, m.red, 0.58, 0.04, 0.52, 0, 0.08, -0.27);
     brim.rotation.x = 0.18;
     head.add(brim);
-    head.add(this.mesh(g.sphere, m.jacketTrim, 0.06, 0.04, 0.06, 0, 0.35, 0.01));
-    head.add(this.mesh(g.cyl, m.hoodieInner, 0.18, 0.05, 0.06, 0, 0.06, 0.27));
+    head.add(this.mesh(g.sphere, m.red, 0.06, 0.04, 0.06, 0, 0.35, 0.01)); // red top button
     for (const sx of [-0.29, 0.29]) {
       head.add(this.mesh(g.sphere, m.pack, 0.14, 0.22, 0.22, sx, -0.02, 0.02));
       head.add(this.mesh(g.sphere, m.white, 0.08, 0.14, 0.14, sx * 1.08, -0.02, 0.02));
