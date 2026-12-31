@@ -8,6 +8,7 @@ import { HUD } from './components/HUD';
 import { PauseMenu } from './components/PauseMenu';
 import { GameOver, type GameOverData } from './components/GameOver';
 import { CollectionShelf } from './components/CollectionShelf';
+import { Tutorial } from './components/Tutorial';
 import { ProductArt } from './components/ProductArt';
 import { FanIcon, MagnetIcon, ShieldIcon, BoltIcon } from './components/icons';
 
@@ -55,6 +56,8 @@ export default function App() {
   const [tunnelBanner, setTunnelBanner] = useState(0);
   const [installPrompt, setInstallPrompt] = useState<(Event & { prompt: () => Promise<void> }) | null>(null);
   const toastId = useRef(0);
+  const [tutorialOpen, setTutorialOpen] = useState(false);
+  const tutorialRef = useRef(false);
 
   const go = useCallback((s: Screen) => {
     screenRef.current = s;
@@ -173,6 +176,20 @@ export default function App() {
     go('start');
   }, [go]);
 
+  const openTutorial = useCallback(() => {
+    audio.unlock();
+    audio.click();
+    setShelfOpen(false);
+    tutorialRef.current = true;
+    setTutorialOpen(true);
+  }, []);
+
+  const finishTutorial = useCallback(() => {
+    tutorialRef.current = false;
+    setTutorialOpen(false);
+    play();
+  }, [play]);
+
   const toggleSound = useCallback(() => {
     audio.unlock();
     updateSave((s) => ({ ...s, sound: !s.sound }));
@@ -217,7 +234,9 @@ export default function App() {
         if (pausedRef.current) resume();
         else pause();
       } else if (e.key === 'Enter') {
-        if (screenRef.current === 'start' || screenRef.current === 'over') play();
+        if (tutorialRef.current) return;
+        if (screenRef.current === 'start') openTutorial();
+        else if (screenRef.current === 'over') play();
       }
     };
     const onVis = () => {
@@ -231,17 +250,17 @@ export default function App() {
       document.removeEventListener('visibilitychange', onVis);
       window.removeEventListener('blur', pause);
     };
-  }, [pause, resume, play]);
+  }, [pause, resume, play, openTutorial]);
 
   return (
-    <div className="fixed inset-0 h-screen w-screen select-none overflow-hidden bg-luker-slate" style={{ touchAction: 'none' }}>
-      <div ref={mountRef} className="absolute inset-0 h-screen w-screen" style={{ touchAction: 'none', width: '100vw', height: '100vh' }} />
+    <div className="fixed inset-0 select-none overflow-hidden bg-luker-slate" style={{ touchAction: 'none' }}>
+      <div ref={mountRef} className="absolute inset-0" style={{ touchAction: 'none' }} />
 
-      {screen === 'start' && (
+      {screen === 'start' && !tutorialOpen && (
         <StartScreen
           save={save}
           canInstall={!!installPrompt}
-          onPlay={play}
+          onPlay={openTutorial}
           onToggleSound={toggleSound}
           onOpenShelf={() => (audio.unlock(), audio.click(), setShelfOpen(true))}
           onInstall={installApp}
@@ -279,6 +298,8 @@ export default function App() {
       {screen === 'over' && result && <GameOver data={result} onReplay={play} onMenu={toMenu} onShare={share} />}
 
       {shelfOpen && <CollectionShelf save={save} onClose={() => setShelfOpen(false)} />}
+
+      {screen === 'start' && tutorialOpen && <Tutorial onDone={finishTutorial} />}
     </div>
   );
 }

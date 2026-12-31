@@ -1,4 +1,4 @@
-const CACHE = 'luker-power-run-v2';
+const CACHE = 'luker-power-run-v3';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

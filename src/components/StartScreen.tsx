@@ -32,7 +32,7 @@ export function StartScreen({ save, canInstall, onPlay, onToggleSound, onOpenShe
           {canInstall && (
             <button
               onClick={onInstall}
-              className="glass flex h-11 items-center gap-1.5 rounded-full px-3.5 text-xs font-extrabold uppercase tracking-wider text-luker-volt transition active:scale-95"
+              className="glass flex h-10 items-center gap-1.5 rounded-full px-3 text-[11px] font-extrabold uppercase tracking-wider text-luker-volt transition active:scale-95 sm:h-11 sm:px-3.5 sm:text-xs"
               aria-label="Install app"
             >
               Install
@@ -59,29 +59,29 @@ export function StartScreen({ save, canInstall, onPlay, onToggleSound, onOpenShe
       </div>
 
       {/* title / logo */}
-      <div className="relative mt-[2vh] flex flex-col items-center px-5 text-center sm:mt-[5vh]">
+      <div className="relative mt-[1dvh] flex min-h-0 flex-col items-center px-5 text-center sm:mt-[4dvh]">
         <img
           src="/luker-logo.png"
           alt="Luker: Power Run"
-          className="h-auto w-[min(62vw,240px)] drop-shadow-[0_10px_28px_rgba(0,0,0,0.55)] sm:w-[min(45vw,280px)]"
+          className="h-auto max-h-[30dvh] w-[min(60vw,260px)] object-contain drop-shadow-[0_10px_28px_rgba(0,0,0,0.55)]"
         />
-        <p className="glass mt-2 max-w-xs rounded-2xl px-4 py-2 text-xs font-medium text-white/90 sm:text-sm">
-          Dash the rooftops, grab glowing LEDs and power through the Dark Tunnel.
+        <p className="glass mt-1 max-w-[17rem] rounded-full px-4 py-1.5 text-[11px] font-semibold leading-snug text-white/90 sm:text-xs">
+          Dash the rooftops · grab LEDs · beat the Dark Tunnel
         </p>
       </div>
 
-      <div className="flex-1" />
+      <div className="min-h-0 flex-1" />
 
       {/* play */}
-      <div className="safe-bottom safe-x relative flex flex-col items-center gap-3 pb-3 sm:gap-4 sm:pb-4">
+      <div className="safe-bottom safe-x relative flex flex-col items-center gap-2.5 pb-2">
         <button
           onClick={onPlay}
-          className="pointer-events-auto shine anim-pulse-ring group flex w-full max-w-[260px] items-center justify-center gap-3 rounded-full bg-luker-volt py-3.5 text-xl font-black uppercase tracking-wider text-luker-ink shadow-[0_10px_40px_rgba(57,255,136,0.45)] transition active:scale-95 sm:w-auto sm:px-12 sm:py-4 sm:text-2xl"
+          className="pointer-events-auto shine anim-pulse-ring flex h-14 w-[min(78vw,300px)] items-center justify-center gap-2.5 rounded-full bg-luker-volt text-xl font-black uppercase tracking-wider text-luker-ink shadow-[0_10px_40px_rgba(57,255,136,0.45)] transition active:scale-95 sm:h-16 sm:text-2xl"
         >
-          <PlayIcon size={24} />
+          <PlayIcon size={22} />
           Play
         </button>
-        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] font-semibold uppercase tracking-wider text-white/70">
+        <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[10px] font-semibold uppercase tracking-wider text-white/70">
           <span>Swipe ← → ↑ ↓</span>
           <span className="hidden sm:inline text-white/30">•</span>
           <span className="hidden sm:inline">Arrows / WASD + Space</span>
